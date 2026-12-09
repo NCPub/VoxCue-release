@@ -1,23 +1,24 @@
 # Third-party and asset notices
 
-The root [LICENSE](https://github.com/NCFXZ/VoxCue/blob/129b1e01293c0be89d0ea5d2b6f0f8827e2a22cc/LICENSE) applies to VoxCue's original software code. It does not replace upstream licenses or grant rights in third-party models, trademarks, system symbols, or artwork. Preserve the applicable copyright notices and license texts when redistributing those materials.
+The root [LICENSE](https://github.com/NCFXZ/VoxCue/blob/d22e036ab4838ea7cec7e961292531980dd98917/LICENSE) applies to VoxCue's original software code. It does not replace upstream licenses or grant rights in third-party models, trademarks, system symbols, or artwork. Preserve the applicable copyright notices and license texts when redistributing those materials.
 
 ## Vendored source
 
 | Source | Upstream revision | License and retained notices |
 | --- | --- | --- |
-| [qwen3-asr-rs](https://github.com/alan890104/qwen3-asr-rs) | `c5ef09646af6278d2ba8b8ceaf543ffb32d1a5dc` | MIT; Copyright (c) 2025 alan890104. The original [LICENSE](https://github.com/NCFXZ/VoxCue/blob/129b1e01293c0be89d0ea5d2b6f0f8827e2a22cc/shared/native/qwen-speech/vendor/qwen3-asr/LICENSE) is retained. |
-| [qwen-aligner-rs](https://github.com/eclipse005/qwen-aligner-rs) | `bb8c73ba670d65b3f5fddc5f5b8791bc07d4392a` | MIT as declared in the upstream [README at this revision](https://github.com/eclipse005/qwen-aligner-rs/blob/bb8c73ba670d65b3f5fddc5f5b8791bc07d4392a/README.md). The [vendored README](https://github.com/NCFXZ/VoxCue/blob/129b1e01293c0be89d0ea5d2b6f0f8827e2a22cc/shared/native/qwen-speech/vendor/qwen-aligner/README.md) is retained; that upstream revision has no separate LICENSE file. |
+| [qwen3-asr-rs](https://github.com/alan890104/qwen3-asr-rs) | `c5ef09646af6278d2ba8b8ceaf543ffb32d1a5dc` | MIT; Copyright (c) 2025 alan890104. The original [LICENSE](https://github.com/NCFXZ/VoxCue/blob/d22e036ab4838ea7cec7e961292531980dd98917/shared/native/qwen-speech/vendor/qwen3-asr/LICENSE) is retained. |
+| [qwen-aligner-rs](https://github.com/eclipse005/qwen-aligner-rs) | `bb8c73ba670d65b3f5fddc5f5b8791bc07d4392a` | MIT as declared in the upstream [README at this revision](https://github.com/eclipse005/qwen-aligner-rs/blob/bb8c73ba670d65b3f5fddc5f5b8791bc07d4392a/README.md). The [vendored README](https://github.com/NCFXZ/VoxCue/blob/d22e036ab4838ea7cec7e961292531980dd98917/shared/native/qwen-speech/vendor/qwen-aligner/README.md) is retained; that upstream revision has no separate LICENSE file. |
 
-VoxCue-specific changes and the fixed upstream provenance are documented in [the native runtime README](https://github.com/NCFXZ/VoxCue/blob/129b1e01293c0be89d0ea5d2b6f0f8827e2a22cc/shared/native/qwen-speech/README.md). Vendoring does not change these projects' licenses or authorship.
+VoxCue-specific changes and the fixed upstream provenance are documented in [the native runtime README](https://github.com/NCFXZ/VoxCue/blob/d22e036ab4838ea7cec7e961292531980dd98917/shared/native/qwen-speech/README.md). Vendoring does not change these projects' licenses or authorship.
 
 ## Dependencies and runtimes
 
-JavaScript dependencies and Rust crates retain their own licenses. Exact versions are recorded in the platform pnpm locks and [Cargo.lock](https://github.com/NCFXZ/VoxCue/blob/129b1e01293c0be89d0ea5d2b6f0f8827e2a22cc/shared/native/qwen-speech/Cargo.lock). The following are notable direct dependencies, not a complete inventory of transitive dependencies:
+JavaScript dependencies and Rust crates retain their own licenses. Exact versions are recorded in the platform pnpm locks and [Cargo.lock](https://github.com/NCFXZ/VoxCue/blob/d22e036ab4838ea7cec7e961292531980dd98917/shared/native/qwen-speech/Cargo.lock). The following are notable direct dependencies, not a complete inventory of transitive dependencies:
 
 | Dependency | Upstream license |
 | --- | --- |
-| React, Radix UI, GitHub Copilot SDK, KaTeX, ONNX Runtime | MIT |
+| React, Radix UI, KaTeX, ONNX Runtime | MIT |
+| [Microsoft Copilot SDK for GitHub Copilot](https://github.com/microsoft/copilot-sdk) and its platform packages | MIT. Keep the native platform bundles' corresponding notice files, including the OneAuth interop and Unicode notices bundled on Windows. |
 | OpenAI Codex, Transformers.js, LanceDB, sherpa-onnx, sharp | Apache-2.0 |
 | Mammoth | BSD-2-Clause |
 | WebRTC AEC3 JavaScript port | BSD-3-Clause |
@@ -26,7 +27,7 @@ Keep the license and notice files from the exact dependency/runtime distribution
 
 ## Model and component archives
 
-Model weights and separately distributed native runtimes are not relicensed under VoxCue's AGPL license. Component archives contain their own licenses, notices, and provenance; keep those files and the archives' original bytes when mirroring Releases. Fixed filenames and hashes are recorded in [the component catalog](https://github.com/NCFXZ/VoxCue/blob/129b1e01293c0be89d0ea5d2b6f0f8827e2a22cc/shared/electron/backend/components/catalog.ts) and its Qwen catalogs.
+Model weights and separately distributed native runtimes are not relicensed under VoxCue's AGPL license. Component archives contain their own licenses, notices, and provenance; keep those files and the archives' original bytes when mirroring Releases. Fixed filenames and hashes are recorded in [the component catalog](https://github.com/NCFXZ/VoxCue/blob/d22e036ab4838ea7cec7e961292531980dd98917/shared/electron/backend/components/catalog.ts) and its Qwen catalogs.
 
 Examples include Apache-2.0 notices for the Paraformer/sherpa and Qwen resources, MIT notices for Silero VAD, and separate licenses for embedding models and runtime dependencies. NVIDIA CUDA components retain their NVIDIA terms. Consult the particular archive and upstream model card rather than applying one license to all assets.
 
@@ -38,7 +39,7 @@ Examples include Apache-2.0 notices for the Paraformer/sherpa and Qwen resources
 - The DeepSeek, BaiLian and Volcengine SVGs in `shared/src/assets/ai` come from [LobeHub Icons](https://github.com/lobehub/lobe-icons/tree/9752d967494e48d8f83f2808feb2b0207bf70997/packages/static-svg/icons), under its [MIT license](https://github.com/lobehub/lobe-icons/blob/9752d967494e48d8f83f2808feb2b0207bf70997/LICENSE). The brand marks belong to their owners.
 - The OpenAI/ChatGPT mark identifies the connected service. OpenAI owns those marks; their use is governed by [OpenAI's brand guidelines](https://openai.com/brand/), not this project's software license. GitHub and other third-party names and marks likewise remain with their owners. VoxCue does not imply their endorsement.
 - The VoxCue name, source logo, and derived brand images are outside the software-code license grant. No trademark license is granted by publishing this repository.
-- User-supplied artwork, including `shared/src/assets/interview-easter-egg.jpg`, is outside the software-code license grant. The three generated story illustrations and asset provenance are described in [the asset README](https://github.com/NCFXZ/VoxCue/blob/129b1e01293c0be89d0ea5d2b6f0f8827e2a22cc/shared/src/assets/README.md); publication does not expand third-party or reference-image rights.
+- User-supplied artwork, including `shared/src/assets/interview-easter-egg.jpg`, is outside the software-code license grant. The three generated story illustrations and asset provenance are described in [the asset README](https://github.com/NCFXZ/VoxCue/blob/d22e036ab4838ea7cec7e961292531980dd98917/shared/src/assets/README.md); publication does not expand third-party or reference-image rights.
 
 ### MIT notices for Fluent UI System Icons, Feather Icons, Primer Octicons and LobeHub Icons
 
