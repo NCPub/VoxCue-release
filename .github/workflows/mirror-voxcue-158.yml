@@ -1,0 +1,49 @@
+name: Mirror VoxCue 1.5.8
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/mirror-voxcue-158.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  mirror:
+    if: github.repository == 'NCPub/VoxCue-release' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Download and verify five signed release files from CNB
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > checksums <<'SUMS'
+          4470405e2d0e7480997f9a01a749050c309f5a18ccb4df7d0f996978983eacb8  VoxCue-1.5.8-arm64.dmg
+          9724256213233a26fa1c12f0cd13932afeedf46d4e0becf198bc5976dcb6f822  VoxCue-1.5.8-arm64.zip
+          2c9e8f53acbf10cf233d064896317f423f2051a0b0e88ed75399b5c47b34418c  VoxCue-1.5.8-arm64.zip.delta.json
+          e1d56aaf06c6aa31ea6212a121ebbd980ba88e3e182071fa4fd8df9b6553f25f  VoxCue-1.5.8-arm64.zip.from-1.5.5.delta.json
+          72033fc7e6a741739066f61fe1797681865cff1d32f4d43f0457e70710c96f60  latest-mac.yml
+          SUMS
+          while read -r sha name; do
+            echo "Downloading $name"
+            curl -fsSL --proto '=https' --retry 4 --retry-all-errors --connect-timeout 20 --max-time 900 -o "$name" "https://cnb.cool/voxcue-release/voxcue-release/-/releases/download/v1.5.8/$name"
+          done < checksums
+          sha256sum -c checksums
+      - name: Attach verified originals to the existing 1.5.8 draft only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY/releases"
+          match='.draft and .name == "VoxCue 1.5.8 (Windows & macOS)" and (.tag_name == "v1.5.8" or (.tag_name | startswith("untagged-")))'
+          draft=$(gh api "$api" | jq -er "[.[] | select($match)] | select(length == 1) | .[0].id")
+          while read -r sha name; do
+            gh api "$api/$draft" > metadata
+            jq -e "$match" metadata >/dev/null
+            if jq -e --arg n "$name" 'any(.assets[]; .name == $n)' metadata >/dev/null; then
+              jq -e --arg n "$name" --arg h "sha256:$sha" 'any(.assets[]; .name == $n and .state == "uploaded" and .digest == $h)' metadata >/dev/null
+            else
+              curl -fsS --max-time 600 -X POST -T "$name" -H "Authorization: Bearer $GH_TOKEN" -H 'Content-Type: application/octet-stream' "https://uploads.github.com/$api/$draft/assets?name=$name" | jq -e --arg h "sha256:$sha" '.state == "uploaded" and .digest == $h'
+            fi
+            echo "Verified $name"
+          done < checksums
